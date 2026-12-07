@@ -13,20 +13,22 @@ function Home() {
           lesson.
         </p>
 
-        {user ? (
-          <Link to="/dashboard" className="btn-link">
-            Go to my dashboard
-          </Link>
-        ) : (
-          <>
-            <Link to="/signup" className="btn-link">
-              Get started
+        <div className="hero-actions">
+          {user ? (
+            <Link to="/dashboard" className="btn-link">
+              Go to my dashboard
             </Link>
-            <Link to="/courses" className="btn-link secondary">
-              Browse courses
-            </Link>
-          </>
-        )}
+          ) : (
+            <>
+              <Link to="/signup" className="btn-link">
+                Get started
+              </Link>
+              <Link to="/courses" className="btn-link secondary">
+                Browse courses
+              </Link>
+            </>
+          )}
+        </div>
       </div>
 
       <div className="features">
