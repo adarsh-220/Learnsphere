@@ -4,6 +4,8 @@ import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
 import Courses from "./pages/Courses.jsx";
 import CourseDetails from "./pages/CourseDetails.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import { useAuth } from "./context/AuthContext.jsx";
 
 function App() {
@@ -17,6 +19,9 @@ function App() {
 
         {user ? (
           <>
+            <Link to="/dashboard" style={{ marginRight: "15px" }}>
+              Dashboard
+            </Link>
             <span style={{ marginRight: "15px" }}>
               Hello, {user.name} ({user.role})
             </span>
@@ -36,6 +41,14 @@ function App() {
         <Route path="/courses/:id" element={<CourseDetails />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </BrowserRouter>
   );

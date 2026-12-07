@@ -21,7 +21,7 @@ function Login() {
     try {
       const res = await API.post("/auth/login", form);
       login(res.data.user, res.data.token); // save in context + browser
-      navigate("/");
+      navigate("/dashboard");
     } catch (err) {
       setError(err.response?.data?.message || "Something went wrong");
     }
