@@ -2,19 +2,11 @@ import { Link } from "react-router-dom";
 
 function CourseCard({ course }) {
   return (
-    <div
-      style={{
-        background: "#fff",
-        padding: "16px",
-        borderRadius: "8px",
-        boxShadow: "0 1px 4px rgba(0,0,0,0.15)",
-      }}
-    >
-      <h3 style={{ margin: "0 0 8px" }}>{course.title}</h3>
-      <p style={{ margin: "0 0 8px", color: "#555" }}>{course.description}</p>
-      <p style={{ margin: "0 0 12px", fontSize: "14px" }}>
-        {course.category} | by {course.instructor?.name}
-      </p>
+    <div className="course-card">
+      <span className="badge">{course.category}</span>
+      <h3>{course.title}</h3>
+      <p>{course.description}</p>
+      <div className="card-footer">by {course.instructor?.name}</div>
       <Link to={`/courses/${course._id}`}>View course</Link>
     </div>
   );

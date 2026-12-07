@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import API from "../api/axios.js";
 import { useAuth } from "../context/AuthContext.jsx";
 
@@ -20,7 +20,7 @@ function Login() {
 
     try {
       const res = await API.post("/auth/login", form);
-      login(res.data.user, res.data.token); // save in context + browser
+      login(res.data.user, res.data.token);
       navigate("/dashboard");
     } catch (err) {
       setError(err.response?.data?.message || "Something went wrong");
@@ -28,8 +28,8 @@ function Login() {
   };
 
   return (
-    <div style={{ maxWidth: "350px", margin: "40px auto" }}>
-      <h2>Login to LearnSphere</h2>
+    <div className="auth-card">
+      <h2>Welcome back</h2>
 
       <form onSubmit={handleSubmit}>
         <input
@@ -38,7 +38,6 @@ function Login() {
           placeholder="Email"
           value={form.email}
           onChange={handleChange}
-          style={{ display: "block", width: "100%", marginBottom: "10px" }}
         />
         <input
           name="password"
@@ -46,13 +45,16 @@ function Login() {
           placeholder="Password"
           value={form.password}
           onChange={handleChange}
-          style={{ display: "block", width: "100%", marginBottom: "10px" }}
         />
 
-        {error && <p style={{ color: "red" }}>{error}</p>}
+        {error && <p className="error-text">{error}</p>}
 
         <button type="submit">Login</button>
       </form>
+
+      <p className="auth-switch">
+        New here? <Link to="/signup">Create an account</Link>
+      </p>
     </div>
   );
 }
