@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import toast from "react-hot-toast";
 import API from "../api/axios.js";
 
 function Signup() {
@@ -23,10 +24,12 @@ function Signup() {
 
     try {
       await API.post("/auth/register", form);
-      alert("Signup successful! Please login.");
+      toast.success("Account created! Please login.");
       navigate("/login");
     } catch (err) {
-      setError(err.response?.data?.message || "Something went wrong");
+      const message = err.response?.data?.message || "Something went wrong";
+      setError(message);
+      toast.error(message);
     }
   };
 

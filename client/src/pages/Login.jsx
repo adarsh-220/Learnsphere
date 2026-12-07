@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import toast from "react-hot-toast";
 import API from "../api/axios.js";
 import { useAuth } from "../context/AuthContext.jsx";
 
@@ -21,9 +22,12 @@ function Login() {
     try {
       const res = await API.post("/auth/login", form);
       login(res.data.user, res.data.token);
+      toast.success(`Welcome back, ${res.data.user.name}!`);
       navigate("/dashboard");
     } catch (err) {
-      setError(err.response?.data?.message || "Something went wrong");
+      const message = err.response?.data?.message || "Something went wrong";
+      setError(message);
+      toast.error(message);
     }
   };
 

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { FiSearch } from "react-icons/fi";
 import API from "../api/axios.js";
 import CourseCard from "../components/CourseCard.jsx";
 
@@ -7,7 +8,6 @@ function Courses() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
 
-  // Runs when the page opens, and again whenever "search" changes
   useEffect(() => {
     const fetchCourses = async () => {
       try {
@@ -23,28 +23,43 @@ function Courses() {
   }, [search]);
 
   return (
-    <div style={{ maxWidth: "900px", margin: "20px auto", padding: "0 16px" }}>
-      <h2>All Courses</h2>
+    <div className="page">
+      <h1 className="page-title">Explore courses</h1>
+      <p className="page-subtitle">
+        Pick a course, enroll and start learning today.
+      </p>
 
-      <input
-        placeholder="Search courses..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        style={{ width: "100%", marginBottom: "16px", padding: "8px" }}
-      />
+      <div className="search-box">
+        <FiSearch />
+        <input
+          placeholder="Search courses..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
 
-      {loading && <p>Loading...</p>}
-      {!loading && courses.length === 0 && <p>No courses found.</p>}
+      {loading && (
+        <div className="course-grid">
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <div key={n} className="skeleton-card">
+              <div className="skeleton" style={{ height: "125px" }} />
+              <div className="skeleton-body">
+                <div className="skeleton skeleton-line" style={{ width: "30%" }} />
+                <div className="skeleton skeleton-line" style={{ width: "80%" }} />
+                <div className="skeleton skeleton-line" style={{ width: "95%" }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))",
-          gap: "16px",
-        }}
-      >
-        {courses.map((course) => (
-          <CourseCard key={course._id} course={course} />
+      {!loading && courses.length === 0 && (
+        <p className="empty-state">No courses found. Try a different word.</p>
+      )}
+
+      <div className="course-grid">
+        {courses.map((course, i) => (
+          <CourseCard key={course._id} course={course} index={i} />
         ))}
       </div>
     </div>
