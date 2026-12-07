@@ -13,26 +13,29 @@ function App() {
 
   return (
     <BrowserRouter>
-      <nav style={{ padding: "10px", background: "#fff" }}>
-        <Link to="/" style={{ marginRight: "15px" }}>Home</Link>
-        <Link to="/courses" style={{ marginRight: "15px" }}>Courses</Link>
+      <nav className="navbar">
+        <Link to="/" className="brand">
+          LearnSphere
+        </Link>
 
-        {user ? (
-          <>
-            <Link to="/dashboard" style={{ marginRight: "15px" }}>
-              Dashboard
-            </Link>
-            <span style={{ marginRight: "15px" }}>
-              Hello, {user.name} ({user.role})
-            </span>
-            <button onClick={logout}>Logout</button>
-          </>
-        ) : (
-          <>
-            <Link to="/login" style={{ marginRight: "15px" }}>Login</Link>
-            <Link to="/signup">Signup</Link>
-          </>
-        )}
+        <div className="nav-links">
+          <Link to="/courses">Courses</Link>
+
+          {user ? (
+            <>
+              <Link to="/dashboard">Dashboard</Link>
+              <span className="nav-user">
+                {user.name} ({user.role})
+              </span>
+              <button onClick={logout}>Logout</button>
+            </>
+          ) : (
+            <>
+              <Link to="/login">Login</Link>
+              <Link to="/signup">Signup</Link>
+            </>
+          )}
+        </div>
       </nav>
 
       <Routes>
