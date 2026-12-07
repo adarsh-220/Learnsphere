@@ -2,7 +2,8 @@ import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
-import authRoutes from "./routes/auth.js"; // NEW
+import authRoutes from "./routes/auth.js";
+import courseRoutes from "./routes/courses.js";
 
 dotenv.config();
 
@@ -19,7 +20,8 @@ app.get("/", (req, res) => {
 });
 
 // Routes
-app.use("/api/auth", authRoutes); // NEW
+app.use("/api/auth", authRoutes);
+app.use("/api/courses", courseRoutes);
 
 // Connect to MongoDB first, then start the server
 mongoose
