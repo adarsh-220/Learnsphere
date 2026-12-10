@@ -1,7 +1,9 @@
 import axios from "axios";
 
+// Online, the address comes from an environment variable.
+// On your laptop it falls back to localhost.
 const API = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
 });
 
 // Before every request, attach the saved token (if the user is logged in)

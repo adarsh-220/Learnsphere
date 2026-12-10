@@ -192,12 +192,17 @@ function CourseDetails() {
               Enroll now
             </button>
           )}
-          {isStudent && enrolled && (
+                    {isStudent && enrolled && (
             <>
               <ProgressRing percent={percent} />
               <small>
                 {completed.length} of {lessons.length} lessons done
               </small>
+              {percent === 100 && (
+                <Link to={`/certificate/${id}`} className="hero-link">
+                  View certificate
+                </Link>
+              )}
             </>
           )}
           {isOwner && <small>You are the instructor of this course</small>}

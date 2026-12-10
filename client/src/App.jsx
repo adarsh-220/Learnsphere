@@ -13,7 +13,9 @@ import Signup from "./pages/Signup.jsx";
 import Courses from "./pages/Courses.jsx";
 import CourseDetails from "./pages/CourseDetails.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
+import Certificate from "./pages/Certificate.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import Background from "./components/Background.jsx";
 import { useAuth } from "./context/AuthContext.jsx";
 
 function App() {
@@ -26,6 +28,8 @@ function App() {
 
   return (
     <BrowserRouter>
+      <Background />
+
       <nav className="navbar">
         <Link to="/" className="brand">
           <FiBookOpen />
@@ -73,7 +77,17 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/certificate/:id"
+          element={
+            <ProtectedRoute>
+              <Certificate />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
+
+
     </BrowserRouter>
   );
 }
