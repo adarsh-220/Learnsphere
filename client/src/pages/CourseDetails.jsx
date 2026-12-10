@@ -1,7 +1,52 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
+import toast from "react-hot-toast";
+import {
+  FiLock,
+  FiCheckCircle,
+  FiChevronDown,
+  FiTrash2,
+  FiPlus,
+  FiUser,
+  FiLayers,
+} from "react-icons/fi";
 import API from "../api/axios.js";
 import { useAuth } from "../context/AuthContext.jsx";
+import { pickGradient } from "../utils/gradient.js";
+
+// Turns a normal YouTube link into an embeddable one.
+// Returns null if the link is not a YouTube link.
+const getEmbedUrl = (url) => {
+  if (!url) return null;
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/
+  );
+  return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+};
+
+// A circle that fills up as the percent grows
+function ProgressRing({ percent }) {
+  const radius = 34;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (percent / 100) * circumference;
+
+  return (
+    <div className="ring">
+      <svg width="86" height="86" viewBox="0 0 86 86">
+        <circle cx="43" cy="43" r={radius} className="ring-bg" />
+        <circle
+          cx="43"
+          cy="43"
+          r={radius}
+          className="ring-fg"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+        />
+      </svg>
+      <span className="ring-text">{percent}%</span>
+    </div>
+  );
+}
 
 function CourseDetails() {
   const { id } = useParams(); // the course id from the URL
@@ -12,9 +57,9 @@ function CourseDetails() {
   const [error, setError] = useState("");
   const [form, setForm] = useState({ title: "", content: "", videoUrl: "" });
 
-  // Enrollment info (only used for students)
   const [enrolled, setEnrolled] = useState(false);
   const [completed, setCompleted] = useState([]); // ids of finished lessons
+  const [openId, setOpenId] = useState(null); // which lesson is expanded
 
   const isOwner = user && course && course.instructor?._id === user.id;
   const isStudent = user && user.role === "student";
@@ -60,9 +105,10 @@ function CourseDetails() {
     try {
       await API.post(`/courses/${id}/lessons`, form);
       setForm({ title: "", content: "", videoUrl: "" });
+      toast.success("Lesson added");
       loadData();
     } catch (err) {
-      alert(err.response?.data?.message || "Could not add lesson");
+      toast.error(err.response?.data?.message || "Could not add lesson");
     }
   };
 
@@ -70,18 +116,20 @@ function CourseDetails() {
     if (!window.confirm("Delete this lesson?")) return;
     try {
       await API.delete(`/lessons/${lessonId}`);
+      toast.success("Lesson deleted");
       loadData();
     } catch (err) {
-      alert(err.response?.data?.message || "Could not delete lesson");
+      toast.error(err.response?.data?.message || "Could not delete lesson");
     }
   };
 
   const enroll = async () => {
     try {
       await API.post(`/enroll/${id}`);
+      toast.success("You are enrolled. Happy learning!");
       loadData();
     } catch (err) {
-      alert(err.response?.data?.message || "Could not enroll");
+      toast.error(err.response?.data?.message || "Could not enroll");
     }
   };
 
@@ -89,128 +137,178 @@ function CourseDetails() {
     try {
       const res = await API.put(`/enroll/${id}/complete/${lessonId}`);
       setCompleted(res.data.completedLessons);
+
+      if (res.data.completedLessons.length === lessons.length) {
+        toast.success("Course completed! Great work!");
+      } else {
+        toast.success("Lesson completed");
+      }
     } catch (err) {
-      alert(err.response?.data?.message || "Could not update progress");
+      toast.error(err.response?.data?.message || "Could not update progress");
     }
   };
 
-  if (error) return <p style={{ padding: "20px" }}>{error}</p>;
-  if (!course) return <p style={{ padding: "20px" }}>Loading...</p>;
+  const toggleLesson = (lessonId) => {
+    setOpenId(openId === lessonId ? null : lessonId);
+  };
+
+  if (error) return <p className="page">{error}</p>;
+  if (!course) return <p className="page">Loading...</p>;
 
   return (
-    <div style={{ maxWidth: "800px", margin: "20px auto", padding: "0 16px" }}>
-      <h2>{course.title}</h2>
-      <p>{course.description}</p>
-      <p style={{ color: "#555" }}>
-        {course.category} | by {course.instructor?.name}
-      </p>
+    <div className="page">
+      <Link to="/courses" className="back-link">
+        Back to courses
+      </Link>
 
-      {/* Enroll area, changes depending on who is looking */}
-      {!user && (
-        <p>
-          <Link to="/login">Login</Link> as a student to enroll in this course.
-        </p>
-      )}
-      {isStudent && !enrolled && <button onClick={enroll}>Enroll now</button>}
-      {isStudent && enrolled && (
-        <div style={{ margin: "10px 0" }}>
-          <strong>
-            Enrolled | {completed.length} of {lessons.length} lessons done (
-            {percent}%)
-          </strong>
-          <div
-            style={{
-              background: "#ddd",
-              borderRadius: "6px",
-              height: "12px",
-              marginTop: "6px",
-            }}
-          >
-            <div
-              style={{
-                width: `${percent}%`,
-                background: "#2e9e5b",
-                height: "100%",
-                borderRadius: "6px",
-              }}
-            />
+      {/* Hero banner */}
+      <div
+        className="course-hero"
+        style={{ background: pickGradient(course.title) }}
+      >
+        <div>
+          <span className="badge">{course.category}</span>
+          <h1>{course.title}</h1>
+          <p>{course.description}</p>
+          <div className="hero-meta">
+            <span>
+              <FiUser /> {course.instructor?.name}
+            </span>
+            <span>
+              <FiLayers /> {lessons.length} lessons
+            </span>
           </div>
         </div>
-      )}
 
-      <h3>Lessons ({lessons.length})</h3>
-      {lessons.length === 0 && <p>No lessons yet.</p>}
+        <div className="hero-side">
+          {!user && (
+            <Link to="/login" className="hero-link">
+              Login to enroll
+            </Link>
+          )}
+          {isStudent && !enrolled && (
+            <button className="hero-btn" onClick={enroll}>
+              Enroll now
+            </button>
+          )}
+          {isStudent && enrolled && (
+            <>
+              <ProgressRing percent={percent} />
+              <small>
+                {completed.length} of {lessons.length} lessons done
+              </small>
+            </>
+          )}
+          {isOwner && <small>You are the instructor of this course</small>}
+        </div>
+      </div>
+
+      {/* Lessons */}
+      <h2 className="section-title">Lessons ({lessons.length})</h2>
+      {lessons.length === 0 && (
+        <p className="empty-state">No lessons yet. Check back soon.</p>
+      )}
 
       {lessons.map((lesson) => {
         const isDone = completed.includes(lesson._id);
-        return (
-          <div
-            key={lesson._id}
-            style={{
-              background: "#fff",
-              padding: "12px",
-              marginBottom: "10px",
-              borderRadius: "8px",
-              boxShadow: "0 1px 4px rgba(0,0,0,0.15)",
-            }}
-          >
-            <strong>
-              {lesson.order}. {lesson.title} {isDone && "(Completed)"}
-            </strong>
+        const isOpen = openId === lesson._id && canView;
+        const embedUrl = getEmbedUrl(lesson.videoUrl);
 
-            {canView ? (
-              <>
-                {lesson.content && <p>{lesson.content}</p>}
-                {lesson.videoUrl && (
+        return (
+          <div key={lesson._id} className="lesson-item">
+            <div
+              className="lesson-header"
+              onClick={() =>
+                canView
+                  ? toggleLesson(lesson._id)
+                  : toast("Enroll in this course to open its lessons")
+              }
+            >
+              <span className={`lesson-num ${isDone ? "done" : ""}`}>
+                {isDone ? <FiCheckCircle /> : lesson.order}
+              </span>
+              <span className="lesson-title">{lesson.title}</span>
+
+              {!canView && (
+                <span className="lesson-state">
+                  <FiLock /> Locked
+                </span>
+              )}
+              {canView && (
+                <FiChevronDown
+                  className={`chevron ${isOpen ? "open" : ""}`}
+                />
+              )}
+            </div>
+
+            {isOpen && (
+              <div className="lesson-content">
+                {embedUrl && (
+                  <div className="video-wrap">
+                    <iframe
+                      src={embedUrl}
+                      title={lesson.title}
+                      allowFullScreen
+                    />
+                  </div>
+                )}
+
+                {lesson.videoUrl && !embedUrl && (
                   <p>
                     <a href={lesson.videoUrl} target="_blank" rel="noreferrer">
                       Watch video
                     </a>
                   </p>
                 )}
-              </>
-            ) : (
-              <p style={{ color: "#777" }}>Enroll to view this lesson.</p>
-            )}
 
-            {isStudent && enrolled && !isDone && (
-              <button onClick={() => markComplete(lesson._id)}>
-                Mark as complete
-              </button>
-            )}
+                {lesson.content && <p>{lesson.content}</p>}
 
-            {isOwner && (
-              <button onClick={() => deleteLesson(lesson._id)}>Delete</button>
+                <div className="lesson-actions">
+                  {isStudent && enrolled && !isDone && (
+                    <button onClick={() => markComplete(lesson._id)}>
+                      <FiCheckCircle /> Mark as complete
+                    </button>
+                  )}
+                  {isOwner && (
+                    <button
+                      className="btn-danger"
+                      onClick={() => deleteLesson(lesson._id)}
+                    >
+                      <FiTrash2 /> Delete lesson
+                    </button>
+                  )}
+                </div>
+              </div>
             )}
           </div>
         );
       })}
 
+      {/* Add lesson form, only for the course owner */}
       {isOwner && (
-        <form onSubmit={addLesson} style={{ marginTop: "20px" }}>
+        <form onSubmit={addLesson} className="owner-form">
           <h3>Add a lesson</h3>
           <input
             name="title"
             placeholder="Lesson title"
             value={form.title}
             onChange={handleChange}
-            style={{ display: "block", width: "100%", marginBottom: "10px" }}
           />
           <textarea
             name="content"
             placeholder="Lesson content"
             value={form.content}
             onChange={handleChange}
-            style={{ display: "block", width: "100%", marginBottom: "10px" }}
           />
           <input
             name="videoUrl"
-            placeholder="Video link (optional)"
+            placeholder="YouTube link (optional)"
             value={form.videoUrl}
             onChange={handleChange}
-            style={{ display: "block", width: "100%", marginBottom: "10px" }}
           />
-          <button type="submit">Add lesson</button>
+          <button type="submit">
+            <FiPlus /> Add lesson
+          </button>
         </form>
       )}
     </div>

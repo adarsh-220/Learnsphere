@@ -6,6 +6,7 @@ import authRoutes from "./routes/auth.js";
 import courseRoutes from "./routes/courses.js";
 import lessonRoutes from "./routes/lessons.js";
 import enrollRoutes from "./routes/enroll.js";
+import reviewRoutes from "./routes/reviews.js";
 
 dotenv.config();
 
@@ -26,6 +27,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api", lessonRoutes);
 app.use("/api/enroll", enrollRoutes);
+app.use("/api", reviewRoutes);
 
 // Connect to MongoDB first, then start the server
 mongoose

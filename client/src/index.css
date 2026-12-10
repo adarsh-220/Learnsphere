@@ -506,3 +506,271 @@ select:focus {
   padding: 50px 20px;
   color: var(--muted);
 }
+/* ---------- Course details page ---------- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.course-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 32px;
+  border-radius: 18px;
+  color: #fff;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.5s ease both;
+}
+
+.course-hero h1 {
+  margin: 10px 0 8px;
+  font-size: 34px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.course-hero p {
+  margin: 0 0 14px;
+  max-width: 520px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.course-hero .badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.hero-side small {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-btn {
+  background: #fff;
+  color: var(--primary-dark);
+  padding: 12px 24px;
+  font-size: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.hero-btn:hover {
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+}
+
+.hero-link {
+  display: inline-block;
+  background: #fff;
+  color: var(--primary-dark);
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.hero-link:hover {
+  text-decoration: none;
+}
+
+/* Progress ring */
+.ring {
+  position: relative;
+  width: 86px;
+  height: 86px;
+}
+
+.ring svg {
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 8;
+}
+
+.ring-fg {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+.ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  color: #fff;
+}
+
+/* Lessons */
+.section-title {
+  margin: 34px 0 14px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.lesson-item {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.lesson-item:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.lesson-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  cursor: pointer;
+}
+
+.lesson-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.lesson-num.done {
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 18px;
+}
+
+.lesson-title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.lesson-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.chevron {
+  transition: transform 0.25s;
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+.lesson-content {
+  padding: 4px 20px 20px 68px;
+  animation: fadeUp 0.3s ease both;
+}
+
+.lesson-content p {
+  margin: 0 0 14px;
+  color: #374151;
+}
+
+.video-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.lesson-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-danger {
+  background: #ef4444;
+}
+
+.btn-danger:hover {
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
+}
+
+/* Add lesson form */
+.owner-form {
+  margin-top: 28px;
+  padding: 24px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.owner-form h3 {
+  margin-top: 0;
+}
+
+.owner-form input,
+.owner-form textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .course-hero {
+    padding: 22px;
+  }
+  .course-hero h1 {
+    font-size: 26px;
+  }
+  .lesson-content {
+    padding-left: 20px;
+  }
+}
