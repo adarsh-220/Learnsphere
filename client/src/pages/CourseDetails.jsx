@@ -13,6 +13,7 @@ import {
 import API from "../api/axios.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { pickGradient } from "../utils/gradient.js";
+import Reviews from "../components/Reviews.jsx";
 
 // Turns a normal YouTube link into an embeddable one.
 // Returns null if the link is not a YouTube link.
@@ -311,6 +312,9 @@ function CourseDetails() {
           </button>
         </form>
       )}
+
+      {/* Ratings and reviews */}
+      <Reviews courseId={id} canReview={isStudent && enrolled} />
     </div>
   );
 }

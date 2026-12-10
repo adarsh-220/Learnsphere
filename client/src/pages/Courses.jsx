@@ -5,9 +5,28 @@ import CourseCard from "../components/CourseCard.jsx";
 
 function Courses() {
   const [courses, setCourses] = useState([]);
+  const [ratings, setRatings] = useState({}); // course id -> { average, count }
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
 
+  // Load the average ratings once
+  useEffect(() => {
+    const loadRatings = async () => {
+      try {
+        const res = await API.get("/reviews/summary");
+        const map = {};
+        res.data.forEach((r) => {
+          map[r._id] = r;
+        });
+        setRatings(map);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    loadRatings();
+  }, []);
+
+  // Load courses, again whenever the search text changes
   useEffect(() => {
     const fetchCourses = async () => {
       try {
@@ -59,7 +78,12 @@ function Courses() {
 
       <div className="course-grid">
         {courses.map((course, i) => (
-          <CourseCard key={course._id} course={course} index={i} />
+          <CourseCard
+            key={course._id}
+            course={course}
+            rating={ratings[course._id]}
+            index={i}
+          />
         ))}
       </div>
     </div>

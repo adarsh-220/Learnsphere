@@ -7,23 +7,8 @@ import {
   FiDatabase,
   FiBookOpen,
 } from "react-icons/fi";
-
-// Six gradients. Each course gets one based on its title,
-// so a course always keeps the same color.
-const gradients = [
-  "linear-gradient(135deg, #6366f1, #8b5cf6)",
-  "linear-gradient(135deg, #ec4899, #f97316)",
-  "linear-gradient(135deg, #0ea5e9, #6366f1)",
-  "linear-gradient(135deg, #10b981, #0ea5e9)",
-  "linear-gradient(135deg, #f59e0b, #ef4444)",
-  "linear-gradient(135deg, #8b5cf6, #ec4899)",
-];
-
-const pickGradient = (text) => {
-  let sum = 0;
-  for (const ch of text) sum += ch.charCodeAt(0);
-  return gradients[sum % gradients.length];
-};
+import Stars from "./Stars.jsx";
+import { pickGradient } from "../utils/gradient.js";
 
 const iconFor = (category) => {
   const c = (category || "").toLowerCase();
@@ -34,7 +19,7 @@ const iconFor = (category) => {
   return <FiBookOpen />;
 };
 
-function CourseCard({ course, index = 0 }) {
+function CourseCard({ course, rating, index = 0 }) {
   return (
     <motion.div
       className="course-card"
@@ -53,6 +38,20 @@ function CourseCard({ course, index = 0 }) {
         <span className="badge">{course.category}</span>
         <h3>{course.title}</h3>
         <p>{course.description}</p>
+
+        <div className="card-rating">
+          {rating ? (
+            <>
+              <Stars value={rating.average} size={14} />
+              <span>
+                {rating.average.toFixed(1)} ({rating.count})
+              </span>
+            </>
+          ) : (
+            <span>No reviews yet</span>
+          )}
+        </div>
+
         <div className="card-footer">by {course.instructor?.name}</div>
         <Link to={`/courses/${course._id}`}>View course</Link>
       </div>

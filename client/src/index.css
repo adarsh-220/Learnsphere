@@ -774,3 +774,71 @@ select:focus {
     padding-left: 20px;
   }
 }
+/* ---------- Stars and reviews ---------- */
+.stars {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.star {
+  color: #d1d5db;
+}
+
+.star.on {
+  color: #f59e0b;
+}
+
+.star.clickable {
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.star.clickable:hover {
+  transform: scale(1.25);
+}
+
+.card-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.review-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.review-score {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.review-count {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.review-item {
+  margin-top: 14px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.review-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.review-item p {
+  margin: 10px 0 0;
+  color: #374151;
+}
